@@ -1,0 +1,6 @@
+package com.example.campus_lost_and_found_backend.repository;
+
+import com.example.campus_lost_and_found_backend.model.Item;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ItemRepository extends JpaRepository<Item, Long> {}
