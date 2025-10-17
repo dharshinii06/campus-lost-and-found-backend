@@ -1,10 +1,12 @@
 package com.example.campus_lost_and_found_backend.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+@JsonInclude(JsonInclude.Include.NON_NULL)
 @Entity
 @Table(name = "items")
 public class Item {
@@ -24,13 +26,34 @@ public class Item {
     private ItemStatus status;
 
     private String imageUrl;
+
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    // 👤 each item belongs to a user
-    @ManyToOne(fetch = FetchType.EAGER) // ✅ force load, no proxies
+    // 👤 each item belongs to one user
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id")
-    @JsonIgnoreProperties({"password", "role", "hibernateLazyInitializer", "handler"}) // ✅ safe JSON
+    @JsonIgnoreProperties({
+        "password",
+        "role",
+        "claims",      // prevent circular claim loading
+        "items",       // prevent recursive nesting
+        "hibernateLazyInitializer",
+        "handler"
+    })
     private User user;
+
+    // ===== Constructors =====
+    public Item() {}
+
+    public Item(String title, String description, String location, ItemCategory category, ItemStatus status, String imageUrl, User user) {
+        this.title = title;
+        this.description = description;
+        this.location = location;
+        this.category = category;
+        this.status = status;
+        this.imageUrl = imageUrl;
+        this.user = user;
+    }
 
     // ===== Getters & Setters =====
     public Long getId() { return id; }
@@ -59,4 +82,15 @@ public class Item {
 
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }
+
+    // ===== Utility (Optional Debug Helper) =====
+    @Override
+    public String toString() {
+        return "Item{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                ", status=" + status +
+                ", postedBy=" + (user != null ? user.getEmail() : "N/A") +
+                '}';
+    }
 }

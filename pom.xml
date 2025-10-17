@@ -80,6 +80,25 @@
             <optional>true</optional>
         </dependency>
 
+
+		<!-- 🌡️ Spring Boot Actuator for inspecting endpoints -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+
+		<!-- 🌐 WebSocket & Messaging support -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-websocket</artifactId>
+</dependency>
+
+<!-- Optional (but helps if you plan to use STOMP messaging) -->
+<dependency>
+    <groupId>org.springframework</groupId>
+    <artifactId>spring-messaging</artifactId>
+</dependency>
+
         <!-- 🔄 Devtools for live reload (development only) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
